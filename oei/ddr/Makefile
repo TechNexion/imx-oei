@@ -1,4 +1,20 @@
 #include timings
+ifeq ($(DDR_CONFIG), lpddr4x_multi)
+	FLAGS += -DSUPPORT_MULTI_DDR
+	FLAGS += -DLPDDR4X
+else ifeq ($(DDR_CONFIG), lpddr5_multi)
+	FLAGS += -DSUPPORT_MULTI_DDR
+	FLAGS += -DLPDDR5
+else ifeq ($(DDR_CONFIG), lpddr4x_4266mbps_train_timing_2gb)
+	FLAGS += -DLPDDR4X
+else ifeq ($(DDR_CONFIG), lpddr4x_4266mbps_train_timing_4gb)
+	FLAGS += -DLPDDR4X
+else ifeq ($(DDR_CONFIG), lpddr4x_4266mbps_train_timing_8gb)
+	FLAGS += -DLPDDR4X
+else
+	FLAGS += -DLPDDR5
+endif
+
 include $(ROOT_DIR)/boards/$(SOM)/ddr/Makefile
 
 ifeq ($(TEST),1)

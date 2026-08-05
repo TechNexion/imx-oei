@@ -134,7 +134,7 @@ $(OUT)/%.o : %.S
 
 $(OUT)/$(IMG) : $(OBJS)
 	@echo "Linking $@ ...."
-	$(AT)$(LD) -o $@ $(OBJS) $(LFLAGS) 
+	$(AT)$(LD) -o $@ $(OBJS) $(LFLAGS)
 
 $(OUT)/$(IMG).elf : $(OBJS)
 	@echo "Linking $@ ...."

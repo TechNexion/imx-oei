@@ -10600,6 +10600,7 @@ static struct ddrphy_cfg_param ddr_phy_pie[] = {
     {0xd0003, 0x0},
 };
 
+#pragma GCC diagnostic ignored "-Wcast-qual"
 static struct dram_fsp_msg ddr_dram_fsp_msg[] = {
     {
         /* P0 6400mts */
@@ -10640,4 +10641,6 @@ struct dram_timing_info dram_timing = {
     .fsp_cfg = ddr_dram_fsp_cfg,
     .fsp_cfg_num = ARRAY_SIZE(ddr_dram_fsp_cfg),
 };
+
+#pragma GCC diagnostic pop
 

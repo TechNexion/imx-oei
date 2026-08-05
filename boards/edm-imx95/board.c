@@ -5,6 +5,7 @@
  */
 
 #include <stdio.h>
+#include "clock.h"
 #include "oei.h"
 #include "board.h"
 #include "fsl_lpuart.h"
@@ -12,6 +13,14 @@
 #include "fsl_clock.h"
 #include "fsl_rgpio.h"
 
+#ifdef SUPPORT_MULTI_DDR
+extern char __data_start__ [];
+extern char __data_size__ [];
+extern char __data_load_start__ [];
+void ddr_conf_init(void);
+#endif
+
+#if defined(DEBUG)
 /*******************************************************************************
  * Variables
  ******************************************************************************/
@@ -80,8 +89,30 @@ void BOARD_InitDebugConsole(void)
             (uint32_t) rate & 0xFFFFFFFFU);
     }
 }
+#endif /* DEBUG */
 
-void BOARD_DetectDDR(void)
+#ifdef SUPPORT_MULTI_DDR
+static void _memcpy(void *dest, const void *src, size_t n)
+{
+    char *d = (char *)dest;
+    const char *s = (const char *)src;
+
+    for (size_t i = 0; i < n; i++)
+    {
+        d[i] = s[i];
+    }
+}
+
+static void _copy_data(void)
+{
+    if (&__data_start__[0] != &__data_load_start__[0])
+    {
+        _memcpy(__data_start__, __data_load_start__, (size_t) __data_size__);
+    }
+}
+#endif
+
+static void BOARD_DetectDDR(void)
 {
     uint8_t ddrcode = 0;
     /* Initialize GPIOs for DRAM detection */
@@ -90,6 +121,11 @@ void BOARD_DetectDDR(void)
         kRGPIO_DigitalInput,
         0U
     };
+#ifdef LPDDR5
+    const char *ddr_type_id = "LPDDR5";
+#else
+    const char *ddr_type_id = "LPDDR4X";
+#endif
 
     RGPIO_PinInit(GPIO1, 8U, &gpioConfig);
     RGPIO_PinInit(GPIO1, 9U, &gpioConfig);
@@ -99,19 +135,24 @@ void BOARD_DetectDDR(void)
 
     ddrcode = GPIO1_IO_BIT8_value | (GPIO1_IO_BIT9_value << 1);
 
-    switch (ddrcode)
-    {
-        case LPDDR5_4GB:
-            printf("DDR Type: LPDDR5_4GB\n");
-            break;
-        case LPDDR5_8GB:
-            printf("DDR Type: LPDDR5_8GB\n");
-            break;
-        case LPDDR5_16GB:
-            printf("DDR Type: LPDDR5_16GB\n");
-            break;
+    // ddrcode = LPDDR4_4GB;
+    if (ddrcode == 0) {
+        printf("DDR Type: %s_UNKNOWN\n", ddr_type_id);
+    } else {
+#ifdef LPDDR4X
+        ddrcode += 3;
+#endif
+
+    switch (ddrcode) {
+        case LPDDR5_4GB:  printf("DDR Type: LPDDR5_4GB\n");   break;
+        case LPDDR5_8GB:  printf("DDR Type: LPDDR5_8GB\n");   break;
+        case LPDDR5_16GB: printf("DDR Type: LPDDR5_16GB\n");  break;
+        case LPDDR4X_2GB: printf("DDR Type: LPDDR4X_2GB\n");  break;
+        case LPDDR4X_4GB: printf("DDR Type: LPDDR4X_4GB\n");  break;
+        case LPDDR4X_8GB: printf("DDR Type: LPDDR4X_8GB\n");  break;
         default:
-            printf("DDR Type: LPDDR5_UNKNOWN\n");
+            printf("DDR Type: UNKNOWN %s TYPE\n", ddr_type_id);
+        }
     }
 #ifdef DDR_CONFIG_STR
     printf("Build-time DDR Config: %s\n", DDR_CONFIG_STR);

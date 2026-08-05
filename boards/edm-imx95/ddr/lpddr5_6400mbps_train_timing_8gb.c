@@ -4845,6 +4845,7 @@ static struct ddrphy_cfg_param ddr_ddrphy_trained_csr[] = {
     {0x9070c, 0x0},
     {0x9070d, 0x0},
     {0x9070e, 0x0},
+    {0x90c13, 0x0},
     {0x9070f, 0x0},
     {0x90710, 0x0},
     {0x90711, 0x0},
@@ -10571,6 +10572,7 @@ static struct ddrphy_cfg_param ddr_phy_pie[] = {
     {0x9070c, 0x0},
     {0x9070d, 0x7ff},
     {0x9070e, 0x668},
+    {0x90c13, 0x0},
     {0x9070f, 0x7910},
     {0x90710, 0x355e},
     {0x90711, 0xcbb5},
@@ -10709,6 +10711,7 @@ static struct ddrphy_cfg_param ddr_phy_pie[] = {
     {0xd0003, 0x0},
 };
 
+#pragma GCC diagnostic ignored "-Wcast-qual"
 static struct dram_fsp_msg ddr_dram_fsp_msg[] = {
     {
         /* P0 6400mbps */
@@ -10749,3 +10752,6 @@ struct dram_timing_info dram_timing = {
     .fsp_cfg = ddr_dram_fsp_cfg,
     .fsp_cfg_num = ARRAY_SIZE(ddr_dram_fsp_cfg),
 };
+
+
+#pragma GCC diagnostic pop
