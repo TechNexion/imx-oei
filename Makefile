@@ -72,6 +72,7 @@ UPPER_R := $(shell echo $(R) | tr a-z A-Z)
 REV = $(UPPER_R)
 FLAGS += -DSREV_$(UPPER_R)
 
+
 # Configure oei
 ifdef oei
     OEI := $(oei)
@@ -92,13 +93,6 @@ ifdef t
 endif
 TEST ?= 0
 
-TN_DDR_SUPPORT_MULTI_DDR ?= 0
-ifeq ($(OEI), ddr)
-    ifeq ($(board),edm-imx95)
-        TN_DDR_SUPPORT_MULTI_DDR := 1
-    endif
-endif
-
 # Configure output
 BUILD = $(ROOT_DIR)/build
 OUT = $(BUILD)/$(SOM)/$(OEI)
@@ -107,7 +101,6 @@ INCLUDE = -I$(OUT) -I$(ROOT_DIR)/boards/$(SOM)/ddr
 # Includes
 include $(ROOT_DIR)/boards/$(SOM)/Makefile
 include $(ROOT_DIR)/oei/common/Makefile
-
 EMUL ?= 0
 ifeq ($(EMUL),1)
     FLAGS += -DCONFIG_EMUL
@@ -141,7 +134,7 @@ $(OUT)/%.o : %.S
 
 $(OUT)/$(IMG) : $(OBJS)
 	@echo "Linking $@ ...."
-	$(AT)$(LD) -o $@ $(OBJS) $(LFLAGS) 
+	$(AT)$(LD) -o $@ $(OBJS) $(LFLAGS)
 
 $(OUT)/$(IMG).elf : $(OBJS)
 	@echo "Linking $@ ...."

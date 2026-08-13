@@ -17,7 +17,6 @@
 extern char __data_start__ [];
 extern char __data_size__ [];
 extern char __data_load_start__ [];
-
 void ddr_conf_init(void);
 #endif
 
@@ -104,7 +103,6 @@ static void _memcpy(void *dest, const void *src, size_t n)
     }
 }
 
-
 static void _copy_data(void)
 {
     if (&__data_start__[0] != &__data_load_start__[0])
@@ -132,19 +130,18 @@ static void BOARD_DetectDDR(void)
 
     ddrcode = GPIO1_IO_BIT8_value | (GPIO1_IO_BIT9_value << 1);
 
-    switch (ddrcode)
-    {
-        case LPDDR5_4GB:
-            printf("DDR Type: LPDDR5_4GB\n");
-            break;
-        case LPDDR5_8GB:
-            printf("DDR Type: LPDDR5_8GB\n");
-            break;
-        case LPDDR5_16GB:
-            printf("DDR Type: LPDDR5_16GB\n");
-            break;
-        default:
-            printf("DDR Type: LPDDR5_UNKNOWN\n");
+#ifdef LPDDR4X
+    ddrcode += 3;
+#endif
+
+    switch (ddrcode) {
+        case LPDDR5_4GB:  printf("DDR Type: LPDDR5_4GB\n");   break;
+        case LPDDR5_8GB:  printf("DDR Type: LPDDR5_8GB\n");   break;
+        case LPDDR5_16GB: printf("DDR Type: LPDDR5_16GB\n");  break;
+        case LPDDR4X_2GB: printf("DDR Type: LPDDR4X_2GB\n");  break;
+        case LPDDR4X_4GB: printf("DDR Type: LPDDR4X_4GB\n");  break;
+        case LPDDR4X_8GB: printf("DDR Type: LPDDR4X_8GB\n");  break;
+        default:          printf("DDR Type: UNKNOWN TYPE(%d)\n", DDR_CONFIG_STR, ddrcode); break;
     }
 #ifdef DDR_CONFIG_STR
     printf("Build-time DDR Config: %s\n", DDR_CONFIG_STR);
