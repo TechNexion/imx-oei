@@ -1,9 +1,13 @@
 #include timings
 
-
-MULTI_DDR_CONFIGS := lpddr4x_multi lpddr5_multi
-ifneq ($(filter $(MULTI_DDR_CONFIGS),$(DDR_CONFIG)),)
+ifneq ($(findstring multi,$(DDR_CONFIG)),)
     FLAGS += -DSUPPORT_MULTI_DDR
+endif
+
+ifneq ($(findstring mesos,$(DDR_CONFIG)),)
+	FLAGS += -DIMX95_MESOS
+else
+	FLAGS += -DIMX95_EDM
 endif
 
 ifneq ($(findstring lpddr4x,$(DDR_CONFIG)),)
