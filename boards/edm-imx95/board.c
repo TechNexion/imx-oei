@@ -110,56 +110,72 @@ static void _copy_data(void)
         _memcpy(__data_start__, __data_load_start__, (size_t) __data_size__);
     }
 }
+
+
+/* DDR type define,
+ *
+ * IMX95_MESOS, LPDDR4X
+ * 0=1GB,1=2GB, 2=4GB, 3=8GB
+ *
+ * IMX95_EDM, LPDDR4X
+ * 0=Unknown,1=2GB, 2=4GB, 3=8GB
+ *
+ * IMX95_EDM, LPDDR5
+ * 0=Unknown,1=4GB, 2=8GB, 3=16GB
+*/
+static uint32_t _get_ddr_type(uint8_t ddrcode) {
+#if   defined (IMX95_MESOS) && defined (LPDDR4X)
+    return ddrcode + LPDDR4X_1GB;
+#elif defined (IMX95_EDM)  && defined (LPDDR4X)
+    return (ddrcode == 0) ? DDR_UNKNOWN : ((ddrcode - 1) + LPDDR4X_2GB);
+#elif defined (IMX95_EDM)  && defined (LPDDR5)
+    return (ddrcode == 0) ? DDR_UNKNOWN : ((ddrcode - 1) + LPDDR5_4GB);
+#else
+    #error "Not define BOARD type"
 #endif
+}
+
+static const char* _get_ddr_type_str(uint32_t ddr_id) {
+    uint32_t val = ddr_id & 0x00f0;
+    return (ddr_id == DDR_UNKNOWN) ? "UNKNOWN TYPE" :
+           (val == 0x00) ? "LPDDR5" :
+           (val == 0x10) ? "LPDDR4X" :
+           "UNKNOWN TYPE";
+}
+
+static uint8_t _get_ddr_size(uint32_t ddr_id) {
+    uint32_t val = ddr_id & 0x000f;
+    return (val == 0) ? 0 : 1 << (val - 1);
+}
 
 static void BOARD_DetectDDR(void)
 {
-    uint8_t ddrcode = 0;
     /* Initialize GPIOs for DRAM detection */
-    rgpio_pin_config_t gpioConfig =
-    {
+    rgpio_pin_config_t gpioConfig = {
         kRGPIO_DigitalInput,
         0U
     };
-#ifdef LPDDR5
-    const char *ddr_type_id = "LPDDR5";
-#else
-    const char *ddr_type_id = "LPDDR4X";
-#endif
 
     RGPIO_PinInit(GPIO1, 8U, &gpioConfig);
     RGPIO_PinInit(GPIO1, 9U, &gpioConfig);
+    uint8_t ddrcode = (RGPIO_ReadPinInput(GPIO1, 9U) << 1) |
+                       RGPIO_ReadPinInput(GPIO1, 8U);
+    uint32_t ddr_id = _get_ddr_type(ddrcode);
+    const char* ddr_type_str = _get_ddr_type_str(ddr_id);
+    uint8_t ddr_size = _get_ddr_size(ddr_id);
 
-    uint8_t GPIO1_IO_BIT8_value = RGPIO_ReadPinInput(GPIO1, 8U);
-    uint8_t GPIO1_IO_BIT9_value = RGPIO_ReadPinInput(GPIO1, 9U);
-
-    ddrcode = GPIO1_IO_BIT8_value | (GPIO1_IO_BIT9_value << 1);
-
-    // ddrcode = LPDDR4_4GB;
-    if (ddrcode == 0) {
-        printf("DDR Type: %s_UNKNOWN\n", ddr_type_id);
+    if (ddr_id == DDR_UNKNOWN) {
+        printf("DDR Type: UNKNOWN %x TYPE\n", ddrcode);
     } else {
-#ifdef LPDDR4X
-        ddrcode += 3;
-#endif
-
-    switch (ddrcode) {
-        case LPDDR5_4GB:  printf("DDR Type: LPDDR5_4GB\n");   break;
-        case LPDDR5_8GB:  printf("DDR Type: LPDDR5_8GB\n");   break;
-        case LPDDR5_16GB: printf("DDR Type: LPDDR5_16GB\n");  break;
-        case LPDDR4X_2GB: printf("DDR Type: LPDDR4X_2GB\n");  break;
-        case LPDDR4X_4GB: printf("DDR Type: LPDDR4X_4GB\n");  break;
-        case LPDDR4X_8GB: printf("DDR Type: LPDDR4X_8GB\n");  break;
-        default:
-            printf("DDR Type: UNKNOWN %s TYPE\n", ddr_type_id);
-        }
+        printf("DDR Type: %s_%dGB\n", ddr_type_str, ddr_size);
     }
+
 #ifdef DDR_CONFIG_STR
     printf("Build-time DDR Config: %s\n", DDR_CONFIG_STR);
 #endif
-    Write32(OCRAM_NON_SECURE_BASE_ADDR, ddrcode);
+    Write32(OCRAM_NON_SECURE_BASE_ADDR, ddr_id);
 }
-
+#endif
 /*--------------------------------------------------------------------------*/
 /* Initialize board                                                         */
 /*--------------------------------------------------------------------------*/
@@ -177,9 +193,8 @@ void BOARD_InitHardware(void)
     BOARD_InitDebugConsole();
 #endif
 
-    BOARD_DetectDDR();
-
 #ifdef SUPPORT_MULTI_DDR
+    BOARD_DetectDDR();
     ddr_conf_init();
 #endif
 

@@ -1,16 +1,19 @@
 
-DDR_CONFIG ?= XIMX95LPD5EVK19_6400mbps_train_timing_a1
+DDR_CONFIG ?= XIMX95LPD4XCPU15_4000mbps_train_timing_4GB
 
-ifeq ($(DDR_CONFIG),lpddr4x_multi)
-    # LPDDR4X multi DDR
-    OBJS += $(OUT)/lpddr4x_train_timing.o
-    OBJS += $(OUT)/lpddr4x_segmented_data.o
+
+ifeq ($(DDR_CONFIG),mesos_lpddr4x_multi)
+# MESOS-IMX95 LPDDR4X multi DDR
+OBJS += $(OUT)/mesos_lpddr4_train_timing_data.o \
+        $(OUT)/mesos_lpddr4_segmented_data.o
+else ifeq ($(DDR_CONFIG),lpddr4x_multi)
+# IMX95-EDM LPDDR4X multi DDR
+OBJS += $(OUT)/lpddr4x_train_timing.o \
+        $(OUT)/lpddr4x_segmented_data.o
 else ifeq ($(DDR_CONFIG),lpddr5_multi)
-
-    # LPDDR5 multi DDR
-    OBJS += $(OUT)/lpddr5_train_timing.o
-    OBJS += $(OUT)/lpddr5_segmented_data.o
-
+# IMX95-EDM LPDDR5 multi DDR
+OBJS += $(OUT)/lpddr5_train_timing.o \
+        $(OUT)/lpddr5_segmented_data.o
 else
     DDR_CONFIG_FILE := $(ROOT_DIR)/boards/$(SOM)/ddr/$(DDR_CONFIG).c
     ifeq ($(wildcard $(DDR_CONFIG_FILE)),)
