@@ -6127,8 +6127,8 @@ static struct ddrphy_cfg_param ddr_phy_pie[] = {
 
 static struct dram_fsp_msg ddr_dram_fsp_msg[] = {
     {
-        /* P0 4000mts */
-        .drate = 4000,
+        /* P0 4266mts */
+        .drate = 4266,
         .ssc = false,
         .fsp_phy_cfg = ddr_phy_fsp0_cfg,
         .fsp_phy_cfg_num = ARRAY_SIZE(ddr_phy_fsp0_cfg),
@@ -6161,7 +6161,7 @@ struct dram_timing_info dram_timing = {
     .ddrphy_trained_csr_num = ARRAY_SIZE(ddr_ddrphy_trained_csr),
     .ddrphy_pie = ddr_phy_pie,
     .ddrphy_pie_num = ARRAY_SIZE(ddr_phy_pie),
-    .fsp_table = { 4000, },
+    .fsp_table = { 4266, },
     .fsp_cfg = ddr_dram_fsp_cfg,
     .fsp_cfg_num = ARRAY_SIZE(ddr_dram_fsp_cfg),
 };
