@@ -123,13 +123,21 @@ static void _copy_data(void)
  * IMX95_EDM, LPDDR5
  * 0=Unknown,1=4GB, 2=8GB, 3=16GB
 */
-static uint32_t _get_ddr_type(uint8_t ddrcode) {
-#if   defined (IMX95_MESOS) && defined (LPDDR4X)
-    return ddrcode + LPDDR4X_1GB;
-#elif defined (IMX95_EDM)  && defined (LPDDR4X)
-    return (ddrcode == 0) ? DDR_UNKNOWN : ((ddrcode - 1) + LPDDR4X_2GB);
+static uint32_t _get_ddr_type(uint8_t board_id, uint8_t ddrcode) {
+
+#if defined (IMX95_EDM)  && defined (LPDDR4X)
+    return (ddrcode == 0) ? DDR_UNKNOWN : ((ddrcode - 1) + LPDDR4X_CPU19_2GB);
 #elif defined (IMX95_EDM)  && defined (LPDDR5)
-    return (ddrcode == 0) ? DDR_UNKNOWN : ((ddrcode - 1) + LPDDR5_4GB);
+    return (ddrcode == 0) ? DDR_UNKNOWN : ((ddrcode - 1) + LPDDR5_CPU19_4GB);
+#elif defined (BOARD_ID_SUPPORT)
+    switch (board_id) {
+        case MESOS_V1300:
+            return ddrcode + LPDDR4X_CPU15_1GB;
+        case MESOS_V1600:
+            return ddrcode + LPDDR4X_CPU19_1GB;
+        default:
+            return DDR_UNKNOWN;
+    }
 #else
     #error "Not define BOARD type"
 #endif
@@ -148,32 +156,64 @@ static uint8_t _get_ddr_size(uint32_t ddr_id) {
     return (val == 0) ? 0 : 1 << (val - 1);
 }
 
-static void BOARD_DetectDDR(void)
-{
+static uint8_t _get_gpio_val(uint8_t gpio_idx) {
     /* Initialize GPIOs for DRAM detection */
     rgpio_pin_config_t gpioConfig = {
         kRGPIO_DigitalInput,
         0U
     };
+    RGPIO_PinInit(GPIO1, gpio_idx, &gpioConfig);
+    return RGPIO_ReadPinInput(GPIO1, gpio_idx);
+}
 
-    RGPIO_PinInit(GPIO1, 8U, &gpioConfig);
-    RGPIO_PinInit(GPIO1, 9U, &gpioConfig);
-    uint8_t ddrcode = (RGPIO_ReadPinInput(GPIO1, 9U) << 1) |
-                       RGPIO_ReadPinInput(GPIO1, 8U);
-    uint32_t ddr_id = _get_ddr_type(ddrcode);
-    const char* ddr_type_str = _get_ddr_type_str(ddr_id);
+static uint8_t _get_board_id(uint8_t id) {
+#if defined(BOARD_ID_SUPPORT)
+    return id == 0 ? MESOS_V1600 : MESOS_V1300;
+#else
+    return BOARD_ID_NOT_SUPPORT;
+#endif
+}
+
+static const char* _get_board_name(uint8_t id) {
+#if defined(BOARD_ID_SUPPORT)
+    switch (id) {
+        case MESOS_V1600: return "MESOS_V1600";
+        case MESOS_V1300: return "MESOS_V1300";
+        default:          return "Not support BOARD";
+    }
+#else
+    #if defined (IMX95_EDM)  && defined (LPDDR4X)
+        return "EDM-IMX95-R";
+    #elif defined (IMX95_EDM)  && defined (LPDDR5)
+        return "Not support BOARD ID";
+    #else
+        return "Not support BOARD";
+    #endif
+#endif
+}
+
+
+static void BOARD_DetectDDR(void)
+{
+    // TODO: Inplemnt BOARD id, gpio 12:2:3
+    uint8_t board_id = _get_board_id(_get_gpio_val(3));
+
+    uint8_t ddr_code = _get_gpio_val(9) << 1 |
+                       _get_gpio_val(8);
+    uint32_t ddr_id  = _get_ddr_type(board_id, ddr_code);
     uint8_t ddr_size = _get_ddr_size(ddr_id);
 
+    printf("BOARD Name: %s(0x%x)\n", _get_board_name(board_id), board_id);
     if (ddr_id == DDR_UNKNOWN) {
-        printf("DDR Type: UNKNOWN %x TYPE\n", ddrcode);
+        printf("DDR Type: UNKNOWN TYPE(0x%x)\n", ddr_code);
     } else {
-        printf("DDR Type: %s_%dGB\n", ddr_type_str, ddr_size);
+        printf("DDR Type: %s_%dGB\n", _get_ddr_type_str(ddr_id), ddr_size);
     }
 
 #ifdef DDR_CONFIG_STR
     printf("Build-time DDR Config: %s\n", DDR_CONFIG_STR);
 #endif
-    Write32(OCRAM_NON_SECURE_BASE_ADDR, ddr_id);
+    Write32(OCRAM_NON_SECURE_BASE_ADDR, board_id << 16 | ddr_id);
 }
 #endif
 /*--------------------------------------------------------------------------*/

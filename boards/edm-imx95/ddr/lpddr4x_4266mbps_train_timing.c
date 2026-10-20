@@ -1,8 +1,8 @@
 #include <stdio.h>
 #include <oei.h>
 #include <board.h>
-#include "lpddr4x_segmented_data.h"
-#include "lpddr4x_train_timing.h"
+#include "lpddr4x_4266mbps_segmented_data.h"
+#include "lpddr4x_4266mbps_train_timing.h"
 
 static struct ddrphy_cfg_param ddr_phy_msgh_fsp0_cfg[MAX_DDR_PHY_MSGH_FSP0_CFG_LEN] = { 0 };
 static struct dram_fsp_msg ddr_dram_fsp_msg[1] = {
@@ -84,11 +84,13 @@ static unsigned int _init_phy_cfg_param(int ddr_idx, const struct config_info_t 
 }
 
 static int _get_ddr_idx(void) {
-    int ddrcode = Read32(OCRAM_NON_SECURE_BASE_ADDR);
-    switch (ddrcode) {
-        case LPDDR4X_2GB:  return 0; break;
-        case LPDDR4X_4GB:  return 1; break;
-        case LPDDR4X_8GB: return 2; break;
+    int id = Read32(OCRAM_NON_SECURE_BASE_ADDR);
+    int ddr_id = id & 0xFFFF;
+
+    switch (ddr_id) {
+        case LPDDR4X_CPU15_2GB: return 0; break;
+        case LPDDR4X_CPU15_4GB: return 1; break;
+        case LPDDR4X_CPU19_4GB: return 2; break;
         default:          return 0; break;
     }
 }
