@@ -4,8 +4,8 @@ ifneq ($(findstring multi,$(DDR_CONFIG)),)
     FLAGS += -DSUPPORT_MULTI_DDR
 endif
 
-ifneq ($(findstring mesos,$(DDR_CONFIG)),)
-	FLAGS += -DIMX95_MESOS
+ifneq ($(findstring board,$(DDR_CONFIG)),)
+	FLAGS += -DBOARD_ID_SUPPORT
 else
 	FLAGS += -DIMX95_EDM
 endif

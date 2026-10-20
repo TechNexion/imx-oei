@@ -1,7 +1,9 @@
-#ifndef __MESOS_LPDDR4_SEGMENTED_DATA_H__
-#define __MESOS_LPDDR4_SEGMENTED_DATA_H__
+#ifndef __LPDDR4_4266MBPS_SEGMENTED_DATA_H__
+#define __LPDDR4_4266MBPS_SEGMENTED_DATA_H__
+#include <stdint.h>
 
 #include <ddr.h>
+
 struct segment_t { uint16_t start; uint16_t count; };
 struct config_info_t { const struct segment_t *segments; uint16_t seg_count; };
 

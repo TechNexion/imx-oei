@@ -84,11 +84,11 @@ static unsigned int _init_phy_cfg_param(int ddr_idx, const struct config_info_t 
 }
 
 static int _get_ddr_idx(void) {
-    int ddrcode = Read32(OCRAM_NON_SECURE_BASE_ADDR);
+    int ddrcode = Read32(OCRAM_NON_SECURE_BASE_ADDR) & 0xFFFF;
     switch (ddrcode) {
-        case LPDDR5_4GB:  return 0; break;
-        case LPDDR5_8GB:  return 1; break;
-        case LPDDR5_16GB: return 2; break;
+        case LPDDR5_CPU19_4GB:  return 0; break;
+        case LPDDR5_CPU19_8GB:  return 1; break;
+        case LPDDR5_CPU19_16GB: return 2; break;
         default:          return 0; break;
     }
 }
