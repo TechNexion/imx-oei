@@ -1,5 +1,5 @@
-#ifndef __LPDDR4_4266MBPS_SEGMENTED_DATA_H__
-#define __LPDDR4_4266MBPS_SEGMENTED_DATA_H__
+#ifndef __LPDDR4X_4266MBPS_SEGMENTED_DATA_H__
+#define __LPDDR4X_4266MBPS_SEGMENTED_DATA_H__
 #include <stdint.h>
 
 #include <ddr.h>
