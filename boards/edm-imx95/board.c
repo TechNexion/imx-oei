@@ -123,21 +123,27 @@ static void _copy_data(void)
  * IMX95_EDM, LPDDR5
  * 0=Unknown,1=4GB, 2=8GB, 3=16GB
 */
-static uint32_t _get_ddr_type(uint8_t board_id, uint8_t ddrcode) {
+static uint32_t _get_ddr_type(uint32_t board_id, uint8_t ddrcode) {
 
 #if defined (IMX95_EDM)  && defined (LPDDR4X)
     return (ddrcode == 0) ? DDR_UNKNOWN : ((ddrcode - 1) + LPDDR4X_CPU19_2GB);
 #elif defined (IMX95_EDM)  && defined (LPDDR5)
     return (ddrcode == 0) ? DDR_UNKNOWN : ((ddrcode - 1) + LPDDR5_CPU19_4GB);
 #elif defined (BOARD_ID_SUPPORT)
+
+    uint32_t ret = DDR_UNKNOWN;
     switch (board_id) {
         case MESOS_V1300:
-            return ddrcode + LPDDR4X_CPU15_1GB;
+            ret = ddrcode + LPDDR4X_CPU15_1GB;
+            break;
         case MESOS_V1600:
-            return ddrcode + LPDDR4X_CPU19_1GB;
+            ret = ddrcode + LPDDR4X_CPU19_1GB;
+            break;
         default:
-            return DDR_UNKNOWN;
+            ret = DDR_UNKNOWN;
+            break;
     }
+    return ret;
 #else
     #error "Not define BOARD type"
 #endif
@@ -145,9 +151,11 @@ static uint32_t _get_ddr_type(uint8_t board_id, uint8_t ddrcode) {
 
 static const char* _get_ddr_type_str(uint32_t ddr_id) {
     uint32_t val = ddr_id & 0x00f0;
+
     return (ddr_id == DDR_UNKNOWN) ? "UNKNOWN TYPE" :
            (val == 0x00) ? "LPDDR5" :
            (val == 0x10) ? "LPDDR4X" :
+           (val == 0x20) ? "LPDDR4X" :
            "UNKNOWN TYPE";
 }
 
@@ -168,6 +176,7 @@ static uint8_t _get_gpio_val(uint8_t gpio_idx) {
 
 static uint8_t _get_board_id(uint8_t id) {
 #if defined(BOARD_ID_SUPPORT)
+    // For MESOS board REV01
     return id == 0 ? MESOS_V1600 : MESOS_V1300;
 #else
     return BOARD_ID_NOT_SUPPORT;
