@@ -2,7 +2,7 @@
 
 /* === ddr_ddrc_cfg Pool === */
 const struct ddrc_cfg_param pool_ddr_ddrc_cfg[] = {
-    { 0x5e080110, 0x44110001U },
+    { 0x5e080110, 0x44114001U },
     { 0x5e080000, 0xffU },
     { 0x5e080008, 0x0U },
     { 0x5e080010, 0x1U },
@@ -11,8 +11,8 @@ const struct ddrc_cfg_param pool_ddr_ddrc_cfg[] = {
     { 0x5e080024, 0x80007ffU },
     { 0x5e080028, 0x80000000U },
     { 0x5e08002c, 0x7ffU },
-    { 0x5e080080, 0x80800512U },
-    { 0x5e080084, 0x0U },
+    { 0x5e080080, 0x80800412U },
+    { 0x5e080084, 0x80800412U },
     { 0x5e080114, 0x1000U },
     { 0x5e080260, 0x90080U },
     { 0x5e08026c, 0x2040U },
@@ -38,32 +38,26 @@ const struct ddrc_cfg_param pool_ddr_ddrc_cfg[] = {
     { 0x5e081254, 0x0U },
     { 0x5e081258, 0x0U },
     { 0x5e08125c, 0x0U },
+    { 0x5e080110, 0x44110001U },
     { 0x5e080000, 0x7fU },
     { 0x5e080010, 0x0U },
     { 0x5e080024, 0x8000fffU },
-    { 0x5e080080, 0x80800412U },
-    { 0x5e080110, 0x44114001U },
-    { 0x5e080084, 0x80800412U },
+    { 0x5e080084, 0x0U },
 };
 
 static const struct segment_t seg_ddr_ddrc_cfg_ddr4x_cpu15_2gb[] = {
-    { 0, 1 },
-    { 36, 1 },
+    { 36, 2 },
     { 2, 1 },
-    { 37, 1 },
-    { 4, 2 },
     { 38, 1 },
-    { 7, 2 },
+    { 4, 2 },
     { 39, 1 },
-    { 10, 26 },
+    { 7, 3 },
+    { 40, 1 },
+    { 11, 25 },
 };
 
 static const struct segment_t seg_ddr_ddrc_cfg_ddr4x_cpu15_4gb[] = {
-    { 40, 1 },
-    { 1, 8 },
-    { 39, 1 },
-    { 41, 1 },
-    { 11, 25 },
+    { 0, 36 },
 };
 
 static const struct segment_t seg_ddr_ddrc_cfg_ddr4x_cpu19_4gb[] = {
@@ -71,27 +65,27 @@ static const struct segment_t seg_ddr_ddrc_cfg_ddr4x_cpu19_4gb[] = {
 };
 
 const struct config_info_t ddr_ddrc_cfg_configs[] = {
-    { seg_ddr_ddrc_cfg_ddr4x_cpu15_2gb, 9 }, // DDR4X_CPU15_2GB
-    { seg_ddr_ddrc_cfg_ddr4x_cpu15_4gb, 5 }, // DDR4X_CPU15_4GB
+    { seg_ddr_ddrc_cfg_ddr4x_cpu15_2gb, 8 }, // DDR4X_CPU15_2GB
+    { seg_ddr_ddrc_cfg_ddr4x_cpu15_4gb, 1 }, // DDR4X_CPU15_4GB
     { seg_ddr_ddrc_cfg_ddr4x_cpu19_4gb, 1 }, // DDR4X_CPU19_4GB
 };
 
 /* === ddr_dram_fsp0_ddrc_cfg Pool === */
 const struct ddrc_cfg_param pool_ddr_dram_fsp0_ddrc_cfg[] = {
-    { 0x5e080100, 0x25B2422BU },
+    { 0x5e080100, 0x25A4422BU },
     { 0x5e080104, 0xF800501EU },
-    { 0x5e080108, 0x7A763806U },
+    { 0x5e080108, 0x7A76E806U },
     { 0x5e08010C, 0x00160000U },
     { 0x5e080124, 0x20800000U },
     { 0x5e080160, 0x00009102U },
     { 0x5e08016C, 0x36F00000U },
     { 0x5e080170, 0x8E0E0608U },
     { 0x5e080250, 0x0000002DU },
-    { 0x5e080254, 0x018E00B8U },
+    { 0x5e080254, 0x012300B8U },
     { 0x5e080258, 0x00000008U },
     { 0x5e08025C, 0x00000400U },
     { 0x5e080300, 0x275A2713U },
-    { 0x5e080304, 0x018E2810U },
+    { 0x5e080304, 0x01232810U },
     { 0x5e080308, 0x0A401003U },
     { 0x5e080100, 0x25A24211U },
     { 0x5e080104, 0xF8FF001CU },
@@ -498,6 +492,7 @@ const struct config_info_t ddr_phy_fsp0_cfg_configs[] = {
 
 /* === ddr_phy_msgh_fsp0_cfg Pool === */
 const struct ddrphy_cfg_param pool_ddr_phy_msgh_fsp0_cfg[] = {
+    { 0x58000, 0x4000 },
     { 0x58002, 0x30 },
     { 0x58003, 0x10aa },
     { 0x58004, 0x4 },
@@ -506,7 +501,7 @@ const struct ddrphy_cfg_param pool_ddr_phy_msgh_fsp0_cfg[] = {
     { 0x58009, 0xc8 },
     { 0x5800b, 0x2 },
     { 0x5800d, 0x100 },
-    { 0x58012, 0x110 },
+    { 0x58012, 0x310 },
     { 0x58019, 0x3ffc },
     { 0x5801a, 0x31 },
     { 0x5801b, 0x1144 },
@@ -518,7 +513,7 @@ const struct ddrphy_cfg_param pool_ddr_phy_msgh_fsp0_cfg[] = {
     { 0x58022, 0x1118 },
     { 0x58024, 0x2c },
     { 0x5802b, 0x1000 },
-    { 0x5802c, 0x1 },
+    { 0x5802c, 0x3 },
     { 0x58032, 0xfc00 },
     { 0x58033, 0x313f },
     { 0x58034, 0x4400 },
@@ -539,35 +534,33 @@ const struct ddrphy_cfg_param pool_ddr_phy_msgh_fsp0_cfg[] = {
     { 0x5805a, 0x1 },
     { 0x5806b, 0xc00 },
     { 0x58003, 0xfa0 },
-    { 0x58000, 0x4000 },
-    { 0x58012, 0x310 },
-    { 0x5802c, 0x3 },
+    { 0x58012, 0x110 },
+    { 0x5802c, 0x1 },
 };
 
 static const struct segment_t seg_ddr_phy_msgh_fsp0_cfg_ddr4x_cpu15_2gb[] = {
-    { 0, 1 },
-    { 40, 1 },
-    { 2, 38 },
+    { 1, 1 },
+    { 41, 1 },
+    { 3, 6 },
+    { 42, 1 },
+    { 10, 11 },
+    { 43, 1 },
+    { 22, 19 },
 };
 
 static const struct segment_t seg_ddr_phy_msgh_fsp0_cfg_ddr4x_cpu15_4gb[] = {
+    { 0, 2 },
     { 41, 1 },
-    { 0, 1 },
-    { 40, 1 },
-    { 2, 6 },
-    { 42, 1 },
-    { 9, 11 },
-    { 43, 1 },
-    { 21, 19 },
+    { 3, 38 },
 };
 
 static const struct segment_t seg_ddr_phy_msgh_fsp0_cfg_ddr4x_cpu19_4gb[] = {
-    { 0, 40 },
+    { 0, 41 },
 };
 
 const struct config_info_t ddr_phy_msgh_fsp0_cfg_configs[] = {
-    { seg_ddr_phy_msgh_fsp0_cfg_ddr4x_cpu15_2gb, 3 }, // DDR4X_CPU15_2GB
-    { seg_ddr_phy_msgh_fsp0_cfg_ddr4x_cpu15_4gb, 8 }, // DDR4X_CPU15_4GB
+    { seg_ddr_phy_msgh_fsp0_cfg_ddr4x_cpu15_2gb, 7 }, // DDR4X_CPU15_2GB
+    { seg_ddr_phy_msgh_fsp0_cfg_ddr4x_cpu15_4gb, 3 }, // DDR4X_CPU15_4GB
     { seg_ddr_phy_msgh_fsp0_cfg_ddr4x_cpu19_4gb, 1 }, // DDR4X_CPU19_4GB
 };
 
@@ -722,30 +715,21 @@ const struct ddrphy_cfg_param pool_ddr_phy_pie_fsp0_cfg[] = {
     { 0x9090b, 0x2 },
     { 0x90811, 0x0 },
     { 0x90812, 0xff00 },
-    { 0x20072, 0x1 },
-    { 0x9080e, 0x1 },
-    { 0x20073, 0x1 },
-    { 0x9080f, 0x1 },
-    { 0x908f0, 0x3f },
-    { 0x908f1, 0x7d },
-    { 0x908f4, 0xc },
-    { 0x2004c, 0x280b },
     { 0x20072, 0x3 },
     { 0x9080e, 0x3 },
     { 0x20073, 0x3 },
     { 0x9080f, 0x3 },
+    { 0x908f0, 0x3f },
+    { 0x908f1, 0x7d },
+    { 0x908f4, 0xc },
+    { 0x2004c, 0x280b },
+    { 0x20072, 0x1 },
+    { 0x9080e, 0x1 },
+    { 0x20073, 0x1 },
+    { 0x9080f, 0x1 },
 };
 
 static const struct segment_t seg_ddr_phy_pie_fsp0_cfg_ddr4x_cpu15_2gb[] = {
-    { 153, 2 },
-    { 2, 2 },
-    { 155, 1 },
-    { 5, 122 },
-    { 156, 1 },
-    { 128, 25 },
-};
-
-static const struct segment_t seg_ddr_phy_pie_fsp0_cfg_ddr4x_cpu15_4gb[] = {
     { 153, 2 },
     { 2, 2 },
     { 155, 1 },
@@ -755,13 +739,22 @@ static const struct segment_t seg_ddr_phy_pie_fsp0_cfg_ddr4x_cpu15_4gb[] = {
     { 157, 4 },
 };
 
+static const struct segment_t seg_ddr_phy_pie_fsp0_cfg_ddr4x_cpu15_4gb[] = {
+    { 153, 2 },
+    { 2, 2 },
+    { 155, 1 },
+    { 5, 122 },
+    { 156, 1 },
+    { 128, 25 },
+};
+
 static const struct segment_t seg_ddr_phy_pie_fsp0_cfg_ddr4x_cpu19_4gb[] = {
     { 0, 153 },
 };
 
 const struct config_info_t ddr_phy_pie_fsp0_cfg_configs[] = {
-    { seg_ddr_phy_pie_fsp0_cfg_ddr4x_cpu15_2gb, 6 }, // DDR4X_CPU15_2GB
-    { seg_ddr_phy_pie_fsp0_cfg_ddr4x_cpu15_4gb, 7 }, // DDR4X_CPU15_4GB
+    { seg_ddr_phy_pie_fsp0_cfg_ddr4x_cpu15_2gb, 7 }, // DDR4X_CPU15_2GB
+    { seg_ddr_phy_pie_fsp0_cfg_ddr4x_cpu15_4gb, 6 }, // DDR4X_CPU15_4GB
     { seg_ddr_phy_pie_fsp0_cfg_ddr4x_cpu19_4gb, 1 }, // DDR4X_CPU19_4GB
 };
 
@@ -2731,7 +2724,7 @@ const struct ddrphy_cfg_param pool_ddr_phy_pie[] = {
     { 0x90933, 0xff00 },
     { 0x9090a, 0x0 },
     { 0x9090c, 0x0 },
-    { 0x9090d, 0x0 },
+    { 0x9090d, 0x1 },
     { 0x90718, 0xffff },
     { 0x200f0, 0x27f7 },
     { 0x200f1, 0x2108 },
@@ -2829,8 +2822,8 @@ const struct ddrphy_cfg_param pool_ddr_phy_pie[] = {
     { 0x7082a, 0x5a3c },
     { 0x7082b, 0x5a3c },
     { 0x70065, 0x1ff },
-    { 0x2007a, 0x44 },
-    { 0x2007e, 0x44 },
+    { 0x2007a, 0xcc },
+    { 0x2007e, 0xcc },
     { 0x20028, 0x2 },
     { 0x200ef, 0xffff },
     { 0x90910, 0x2 },
@@ -2838,20 +2831,12 @@ const struct ddrphy_cfg_param pool_ddr_phy_pie[] = {
     { 0x20311, 0x1 },
     { 0xc0080, 0x2 },
     { 0xd0003, 0x0 },
-    { 0x9090d, 0x1 },
-    { 0x2007a, 0xcc },
-    { 0x2007e, 0xcc },
+    { 0x9090d, 0x0 },
+    { 0x2007a, 0x44 },
+    { 0x2007e, 0x44 },
 };
 
 static const struct segment_t seg_ddr_phy_pie_ddr4x_cpu15_2gb[] = {
-    { 0, 1807 },
-    { 447, 1 },
-    { 1808, 3 },
-    { 495, 1 },
-    { 1812, 259 },
-};
-
-static const struct segment_t seg_ddr_phy_pie_ddr4x_cpu15_4gb[] = {
     { 0, 1807 },
     { 447, 1 },
     { 1808, 3 },
@@ -2863,6 +2848,14 @@ static const struct segment_t seg_ddr_phy_pie_ddr4x_cpu15_4gb[] = {
     { 2064, 7 },
 };
 
+static const struct segment_t seg_ddr_phy_pie_ddr4x_cpu15_4gb[] = {
+    { 0, 1807 },
+    { 447, 1 },
+    { 1808, 3 },
+    { 495, 1 },
+    { 1812, 259 },
+};
+
 static const struct segment_t seg_ddr_phy_pie_ddr4x_cpu19_4gb[] = {
     { 0, 1807 },
     { 447, 1 },
@@ -2872,8 +2865,8 @@ static const struct segment_t seg_ddr_phy_pie_ddr4x_cpu19_4gb[] = {
 };
 
 const struct config_info_t ddr_phy_pie_configs[] = {
-    { seg_ddr_phy_pie_ddr4x_cpu15_2gb, 5 }, // DDR4X_CPU15_2GB
-    { seg_ddr_phy_pie_ddr4x_cpu15_4gb, 9 }, // DDR4X_CPU15_4GB
+    { seg_ddr_phy_pie_ddr4x_cpu15_2gb, 9 }, // DDR4X_CPU15_2GB
+    { seg_ddr_phy_pie_ddr4x_cpu15_4gb, 5 }, // DDR4X_CPU15_4GB
     { seg_ddr_phy_pie_ddr4x_cpu19_4gb, 5 }, // DDR4X_CPU19_4GB
 };
 
@@ -2934,17 +2927,17 @@ const struct ddrphy_cfg_param pool_ddr_ddrphy_cfg[] = {
     { 0x2030b, 0x0 },
     { 0x300a7, 0x0 },
     { 0x310a7, 0x0 },
-    { 0x300ae, 0x280 },
-    { 0x300ad, 0x280 },
-    { 0x300ac, 0x280 },
-    { 0x310ae, 0x280 },
-    { 0x310ad, 0x280 },
-    { 0x310ac, 0x280 },
+    { 0x300ae, 0x0 },
+    { 0x300ad, 0x0 },
+    { 0x300ac, 0x0 },
+    { 0x310ae, 0x0 },
+    { 0x310ad, 0x0 },
+    { 0x310ac, 0x0 },
     { 0xc0086, 0x0 },
-    { 0x100a3, 0x501 },
-    { 0x110a3, 0x50d },
-    { 0x120a3, 0x50d },
-    { 0x130a3, 0x501 },
+    { 0x100a3, 0x703 },
+    { 0x110a3, 0x70f },
+    { 0x120a3, 0x70f },
+    { 0x130a3, 0x703 },
     { 0xc00f1, 0x6000 },
     { 0xc00f2, 0xa9 },
     { 0xc00f3, 0x8000 },
@@ -2996,40 +2989,19 @@ const struct ddrphy_cfg_param pool_ddr_ddrphy_cfg[] = {
     { 0x30095, 0x5 },
     { 0x31090, 0x0 },
     { 0x31095, 0x5 },
-    { 0x300ae, 0x0 },
-    { 0x300ad, 0x0 },
-    { 0x300ac, 0x0 },
-    { 0x310ae, 0x0 },
-    { 0x310ad, 0x0 },
-    { 0x310ac, 0x0 },
-    { 0x100a3, 0x703 },
-    { 0x110a3, 0x70f },
-    { 0x120a3, 0x70f },
-    { 0x130a3, 0x703 },
+    { 0x300ae, 0x280 },
+    { 0x300ad, 0x280 },
+    { 0x300ac, 0x280 },
+    { 0x310ae, 0x280 },
+    { 0x310ad, 0x280 },
+    { 0x310ac, 0x280 },
+    { 0x100a3, 0x501 },
+    { 0x110a3, 0x50d },
+    { 0x120a3, 0x50d },
+    { 0x130a3, 0x501 },
 };
 
 static const struct segment_t seg_ddr_ddrphy_cfg_ddr4x_cpu15_2gb[] = {
-    { 84, 6 },
-    { 6, 1 },
-    { 90, 1 },
-    { 8, 1 },
-    { 91, 3 },
-    { 12, 1 },
-    { 94, 2 },
-    { 15, 1 },
-    { 96, 11 },
-    { 27, 1 },
-    { 107, 2 },
-    { 30, 1 },
-    { 109, 3 },
-    { 34, 1 },
-    { 112, 4 },
-    { 39, 4 },
-    { 116, 1 },
-    { 44, 40 },
-};
-
-static const struct segment_t seg_ddr_ddrphy_cfg_ddr4x_cpu15_4gb[] = {
     { 84, 6 },
     { 6, 1 },
     { 90, 1 },
@@ -3054,13 +3026,34 @@ static const struct segment_t seg_ddr_ddrphy_cfg_ddr4x_cpu15_4gb[] = {
     { 66, 18 },
 };
 
+static const struct segment_t seg_ddr_ddrphy_cfg_ddr4x_cpu15_4gb[] = {
+    { 84, 6 },
+    { 6, 1 },
+    { 90, 1 },
+    { 8, 1 },
+    { 91, 3 },
+    { 12, 1 },
+    { 94, 2 },
+    { 15, 1 },
+    { 96, 11 },
+    { 27, 1 },
+    { 107, 2 },
+    { 30, 1 },
+    { 109, 3 },
+    { 34, 1 },
+    { 112, 4 },
+    { 39, 4 },
+    { 116, 1 },
+    { 44, 40 },
+};
+
 static const struct segment_t seg_ddr_ddrphy_cfg_ddr4x_cpu19_4gb[] = {
     { 0, 84 },
 };
 
 const struct config_info_t ddr_ddrphy_cfg_configs[] = {
-    { seg_ddr_ddrphy_cfg_ddr4x_cpu15_2gb, 18 }, // DDR4X_CPU15_2GB
-    { seg_ddr_ddrphy_cfg_ddr4x_cpu15_4gb, 22 }, // DDR4X_CPU15_4GB
+    { seg_ddr_ddrphy_cfg_ddr4x_cpu15_2gb, 22 }, // DDR4X_CPU15_2GB
+    { seg_ddr_ddrphy_cfg_ddr4x_cpu15_4gb, 18 }, // DDR4X_CPU15_4GB
     { seg_ddr_ddrphy_cfg_ddr4x_cpu19_4gb, 1 }, // DDR4X_CPU19_4GB
 };
 
