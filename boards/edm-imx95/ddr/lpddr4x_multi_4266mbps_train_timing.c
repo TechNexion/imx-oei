@@ -1,8 +1,8 @@
 #include <stdio.h>
 #include <oei.h>
 #include <board.h>
-#include "lpddr4x_4266mbps_segmented_data.h"
-#include "lpddr4x_4266mbps_train_timing.h"
+#include "lpddr4x_multi_4266mbps_segmented_data.h"
+#include "lpddr4x_multi_4266mbps_train_timing.h"
 
 static struct ddrphy_cfg_param ddr_phy_msgh_fsp0_cfg[MAX_DDR_PHY_MSGH_FSP0_CFG_LEN] = { 0 };
 static struct dram_fsp_msg ddr_dram_fsp_msg[1] = {
@@ -84,21 +84,22 @@ static unsigned int _init_phy_cfg_param(int ddr_idx, const struct config_info_t 
 }
 
 static int _get_ddr_idx(void) {
-    int id = Read32(OCRAM_NON_SECURE_BASE_ADDR);
-    int ddr_id = id & 0xFFFF;
+    uint32_t id = Read32(OCRAM_NON_SECURE_BASE_ADDR);
+    uint8_t ddr_id = id & 0xFF;
 
     switch (ddr_id) {
-        case LPDDR4X_CPU15_2GB: return 0; break;
-        case LPDDR4X_CPU15_4GB: return 1; break;
-        case LPDDR4X_CPU19_4GB: return 2; break;
-        default:          return 0; break;
+        case LPDDR4X_CPU19_4GB: return 0; break;
+        case LPDDR4X_CPU19_2GB: return 1; break;
+        case LPDDR4X_CPU15_4GB: return 2; break;
+        case LPDDR4X_CPU15_2GB: return 3; break;
+        default:                return 0; break;
     }
 }
 
 void ddr_conf_init(void) {
     const int ddr_idx = _get_ddr_idx();
 
-    printf("ddr idx:%d\n", ddr_idx);
+    printf("Ddr IDX:%d\n", ddr_idx);
 
     dram_timing.ddrc_cfg_num =                 _init_cfg_param     ( ddr_idx, ddr_ddrc_cfg_configs,           pool_ddr_ddrc_cfg, ddr_ddrc_cfg                     );
     ddr_dram_fsp_msg[0].fsp_phy_msgh_cfg_num = _init_phy_cfg_param ( ddr_idx, ddr_phy_msgh_fsp0_cfg_configs,  pool_ddr_phy_msgh_fsp0_cfg, ddr_phy_msgh_fsp0_cfg   );
