@@ -64,11 +64,17 @@ enum {
 };
 
 enum {
-	TELOS_1700  = 0x00,
-	MESOS_V1600 = 0x04,
-	MESOS_V1300 = 0x05,
-
+	BOARD_ID_TELOS_1700  = 0x00,
+	BOARD_ID_MESOS_V1600 = 0x04,
+	BOARD_ID_MESOS_V1300 = 0x05,
 	BOARD_ID_NOT_SUPPORT = 0xFF,
+};
+
+enum {
+    CPU_15X15_VT =  0x01, /* no lid */
+    CPU_19X19_VY =  0x02, /* lidded */
+    CPU_19X19_VZ =  0x03, /* no lid */
+    CPU_UNKNOWN  =  0x00,
 };
 
 

@@ -3,8 +3,7 @@
 
 #include <ddr.h>
 #include <ddr_retention.h>
-#include "lpddr5_segmented_data.h"
-
+#include "lpddr5_multi_6400mbps_segmented_data.h"
 unsigned int TN_Ddr_Phy_Cfg_Set(const struct config_info_t *cfg, const struct ddrphy_cfg_param *pool);
 unsigned int TN_To_Ddr_Phy_Reg(struct ddrphy *ddrphy);
 
