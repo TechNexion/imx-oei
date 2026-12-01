@@ -1,6 +1,10 @@
 #include timings
 
-ifneq ($(findstring multi,$(DDR_CONFIG)),)
+ifneq ($(findstring lpddr4x_multi,$(DDR_CONFIG)),)
+    FLAGS += -DLPDDR4X_MULTI -DSUPPORT_MULTI_DDR
+else ifneq ($(findstring lpddr5_multi,$(DDR_CONFIG)),)
+    FLAGS += -DLPDDR5_MULTI  -DSUPPORT_MULTI_DDR
+else ifneq ($(findstring multi,$(DDR_CONFIG)),)
     FLAGS += -DSUPPORT_MULTI_DDR
 endif
 
@@ -9,13 +13,6 @@ ifneq ($(findstring board,$(DDR_CONFIG)),)
 else
 	FLAGS += -DIMX95_EDM
 endif
-
-ifneq ($(findstring lpddr4x,$(DDR_CONFIG)),)
-    FLAGS += -DLPDDR4X
-else ifneq ($(findstring lpddr5,$(DDR_CONFIG)),)
-    FLAGS += -DLPDDR5
-endif
-
 
 include $(ROOT_DIR)/boards/$(SOM)/ddr/Makefile
 

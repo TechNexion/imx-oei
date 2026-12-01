@@ -11,12 +11,10 @@
 #include "oei.h"
 #include "soc_edma.h"
 
-#if defined(SUPPORT_MULTI_DDR)
-  #if   ( defined(LPDDR5) && defined(IMX95_EDM) )
-  #include <lpddr5_train_timing.h>
-  #elif ( defined(LPDDR4X) )
-  #include <lpddr4x_4266mbps_train_timing.h>
-  #endif
+#if   ( defined (LPDDR4X_MULTI ))
+#include <lpddr4x_multi_4266mbps_train_timing.h>
+#elif ( defined (LPDDR5_MULTI  ))
+#include <lpddr5_multi_6400mbps_train_timing.h>
 #endif
 
 extern char s_code_end[];
